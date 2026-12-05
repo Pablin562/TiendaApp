@@ -1,0 +1,32 @@
+@model IEnumerable<TiendaApp.Models.Producto>
+
+@{
+    ViewData["Title"] = "Promociones del Mes - Barrio Norte";
+}
+
+<div class="alert alert-success">
+    <h1>Promociones del Mes - Barrio Norte</h1>
+    <p class="mb-0">@ViewData["Message"]</p>
+</div>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Producto</th>
+            <th>Precio Regular (Bs.)</th>
+            <th>Stock Disponible</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Precio.ToString("F2")</td>
+                <td>@item.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver al Inventario</a>

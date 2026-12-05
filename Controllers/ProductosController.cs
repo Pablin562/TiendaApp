@@ -83,4 +83,15 @@ public class ProductosController : Controller
         }
         return RedirectToAction(nameof(Index));
     }
+
+    // ODS 9 / Attribute Routing: Ruta semántica amigable (SEO-Friendly).
+    // Justificación: Reemplaza URLs técnicas por palabras clave legibles que mejoran el
+    // posicionamiento en buscadores y son fáciles de recordar para los clientes del barrio.
+    [Route("promociones-del-mes/barrio-norte")]
+    public async Task<IActionResult> OfertasEspeciales()
+    {
+        ViewData["Message"] = "Ofertas exclusivas para los vecinos del barrio.";
+        var productos = await _context.Productos.AsNoTracking().ToListAsync();
+        return View(productos);
+    }
 }
